@@ -42,6 +42,7 @@ if (isset($_POST['loginbtn'])) {
 <body>
 <div class="main d-flex justify-content-center align-items-center">
     <div class="login-box p-5 shadow">
+        <h1 class="text-center">Login</h1>
 
         <form method="post">
             <div class="mb-3">
@@ -58,17 +59,11 @@ if (isset($_POST['loginbtn'])) {
                 Login
             </button>
         </form>
-
-        <!-- HASIL 1 / 0 -->
-        <?php if ($status !== null): ?>
-            <div class="mt-3 text-center">
-                <p>
-                    <?php echo $status; ?> 
-                    (<?php echo $status == 1 ? "Login Berhasil" : "Login Gagal"; ?>)
-                </p>
-            </div>
-        <?php endif; ?>
-
+<!-- ALERT LOGIN -->
+<div class="alert alert-warning mt-3 text-center alert-dismissible fade show">
+    Username atau password salah!
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
     </div>
 </div>
 
