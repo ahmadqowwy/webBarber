@@ -55,23 +55,9 @@ $page = isset($_GET['p']) ? $_GET['p'] : 'home';
             position: absolute;
             bottom: 40px;
             padding: 0 30px;
+            z-index: 2;
         }
         .hero-text h2 { font-size: 22px; font-weight: 800; text-transform: uppercase; margin: 0; line-height: 1.3; }
-
-        /* --- SHOP GRID --- */
-        .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
-        .shop-card { 
-            background: var(--glass); 
-            border: 1px solid var(--glass-border); 
-            border-radius: 24px; 
-            padding: 12px;
-            text-decoration: none; 
-            color: #fff; 
-            transition: 0.3s;
-            backdrop-filter: blur(10px);
-        }
-        .shop-card:hover { transform: translateY(-5px); border-color: var(--accent); }
-        .shop-img { width: 100%; height: 110px; border-radius: 18px; object-fit: cover; margin-bottom: 12px; }
 
         /* --- NAVIGATION --- */
         .header-nav { padding: 40px 25px 10px; display: flex; align-items: center; }
@@ -80,23 +66,37 @@ $page = isset($_GET['p']) ? $_GET['p'] : 'home';
             border: 1px solid var(--glass-border); border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             text-decoration: none; color: #fff; font-size: 20px;
-        }
-
-        /* --- LISTS & CARDS --- */
-        .category-title { margin: 30px 25px 15px; font-weight: 800; font-size: 16px; color: #fff; letter-spacing: 0.5px; }
-        .service-list { padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
-        
-        .card-service {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
             backdrop-filter: blur(10px);
         }
 
+        /* --- CARD STYLE (GLASSMORPHISM) --- */
+        .category-title { margin: 30px 25px 15px; font-weight: 800; font-size: 16px; color: #fff; letter-spacing: 0.5px; }
+        
+        .card-service, .product-card, .staff-card, .shop-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Hover Effects */
+        .card-service:hover, .product-card:hover, .staff-card:hover, .shop-card:hover {
+            border-color: var(--accent);
+            background: rgba(77, 77, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- SHOP GRID --- */
+        .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
+        .shop-card { border-radius: 24px; padding: 12px; text-decoration: none; color: #fff; }
+        .shop-img { width: 100%; height: 110px; border-radius: 18px; object-fit: cover; margin-bottom: 12px; }
+
+        /* --- SERVICE LIST --- */
+        .service-list { padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
+        .card-service { border-radius: 28px; padding: 18px; display: flex; align-items: center; justify-content: space-between; }
+        
         .icon-wrapper {
             width: 55px; height: 55px;
             background: rgba(255,255,255,0.05);
@@ -108,28 +108,18 @@ $page = isset($_GET['p']) ? $_GET['p'] : 'home';
         .info-wrapper h4 { margin: 0; font-size: 16px; font-weight: 700; }
         .info-wrapper p { margin: 4px 0 0; color: var(--accent); font-weight: 800; font-size: 14px; }
 
-        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px; }
-        .product-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 12px;
-            position: relative;
-        }
+        /* --- PRODUCT GRID --- */
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px; margin-bottom: 20px; }
+        .product-card { border-radius: 20px; padding: 12px; position: relative; }
         .product-img { width: 100%; aspect-ratio: 1/1; border-radius: 15px; object-fit: cover; margin-bottom: 10px; }
+        .product-card h5 { margin: 5px 0; font-size: 14px; }
+        .product-card p { margin: 0; color: var(--accent); font-weight: 700; font-size: 13px; }
 
-        .staff-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            margin: 0 20px 10px;
-            padding: 12px 20px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+        /* --- STAFF LIST --- */
+        .staff-card { margin: 0 20px 10px; padding: 12px 20px; border-radius: 50px; display: flex; align-items: center; justify-content: space-between; }
         .staff-img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
 
+        /* --- BUTTONS --- */
         .btn-action {
             width: 38px; height: 38px;
             background: var(--accent);
@@ -137,7 +127,7 @@ $page = isset($_GET['p']) ? $_GET['p'] : 'home';
             color: #fff; font-size: 20px; font-weight: bold;
             cursor: pointer; transition: 0.3s;
         }
-        .btn-action:hover { background: #fff; color: var(--accent); }
+        .btn-action:hover { background: #fff; color: var(--accent); box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); }
 
         .premium-tag {
             font-size: 9px; background: rgba(241, 196, 15, 0.2);
@@ -145,101 +135,6 @@ $page = isset($_GET['p']) ? $_GET['p'] : 'home';
             display: inline-block; margin-bottom: 6px; font-weight: 700;
             text-transform: uppercase;
         }
-        /* Pastikan ini ada di bagian <style> */
-
-.card-service {
-    background: var(--glass); /* Menggunakan variabel yang sudah Anda buat */
-    border: 1px solid var(--glass-border);
-    border-radius: 28px;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(10px); /* Efek kaca transparan */
-    -webkit-backdrop-filter: blur(10px);
-}
-
-/* EFEK HOVER YANG HILANG */
-.card-service:hover {
-    border-color: var(--accent);
-    background: rgba(77, 77, 255, 0.12); /* Memberi warna biru transparan saat hover */
-    transform: translateY(-5px) scale(1.02); /* Sedikit naik ke atas */
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(77, 77, 255, 0.2);
-}
-
-/* Efek Cahaya (Glow) di belakang ikon */
-.card-service::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: radial-gradient(circle at center left, rgba(77, 77, 255, 0.15), transparent 70%);
-    opacity: 0;
-    transition: 0.5s;
-    pointer-events: none;
-}
-
-.card-service:hover::after {
-    opacity: 1;
-}
-
-/* Memperbaiki Icon Wrapper agar tidak menutupi efek */
-.icon-wrapper {
-    z-index: 2;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(5px);
-}
-/* EFEK UNTUK PRODUK */
-.product-card {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    padding: 12px;
-    position: relative;
-    backdrop-filter: blur(10px); /* Efek Kaca */
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-}
-
-.product-card:hover {
-    transform: translateY(-8px); /* Efek melayang */
-    border-color: var(--accent);
-    background: rgba(77, 77, 255, 0.08);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-}
-
-/* EFEK UNTUK KAPSTER */
-.staff-card {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    margin: 0 20px 10px;
-    padding: 12px 20px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    backdrop-filter: blur(10px); /* Efek Kaca */
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-}
-
-.staff-card:hover {
-    border-color: var(--accent);
-    background: rgba(77, 77, 255, 0.1);
-    transform: scale(1.02);
-}
-
-/* Memastikan tombol plus juga bereaksi */
-.product-card:hover .btn-action,
-.staff-card:hover .btn-action {
-    background: #fff;
-    color: var(--accent);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-}
-
     </style>
 </head>
 <body>
@@ -304,46 +199,49 @@ $page = isset($_GET['p']) ? $_GET['p'] : 'home';
         </div>
 
         <div class="category-title">Haircare</div>
-<div class="product-grid">
-    <?php
-    // Mengambil data Haircare dari database
-    $haircare = mysqli_query($conn, "SELECT * FROM produk WHERE kategori='Haircare'");
-    while($p = mysqli_fetch_array($haircare)) : ?>
-        <div class="product-card">
-            <img src="img/<?= $p['foto'] ?>" class="product-img">
-            <h5><?= $p['nama_produk'] ?></h5>
-            <p>Rp <?= number_format($p['harga'], 0, ',', '.') ?></p>
-            <button class="btn-action">+</button>
+        <div class="product-grid">
+            <?php
+            $haircare = mysqli_query($conn, "SELECT * FROM produk WHERE kategori='Haircare'");
+            while($p = mysqli_fetch_array($haircare)) : ?>
+                <div class="product-card">
+                    <img src="img/<?= $p['foto'] ?>" class="product-img">
+                    <h5><?= $p['nama_produk'] ?></h5>
+                    <p>Rp <?= number_format($p['harga'], 0, ',', '.') ?></p>
+                    <button class="btn-action" style="position:absolute; bottom:12px; right:12px;">+</button>
+                </div>
+            <?php endwhile; ?>
         </div>
-    <?php endwhile; ?>
-</div>
 
-<div class="category-title">Hairstyling</div>
-<div class="product-grid">
-    <?php
-    // Mengambil data Hairstyling dari database
-    $styling = mysqli_query($conn, "SELECT * FROM produk WHERE kategori='Hairstyling'");
-    while($s = mysqli_fetch_array($styling)) : ?>
-        <div class="product-card">
-            <img src="img/<?= $s['foto'] ?>" class="product-img">
-            <h5><?= $s['nama_produk'] ?></h5>
-            <p>Rp <?= number_format($s['harga'], 0, ',', '.') ?></p>
-            <button class="btn-action">+</button>
+        <div class="category-title">Hairstyling</div>
+        <div class="product-grid">
+            <?php
+            $styling = mysqli_query($conn, "SELECT * FROM produk WHERE kategori='Hairstyling'");
+            while($s = mysqli_fetch_array($styling)) : ?>
+                <div class="product-card">
+                    <img src="img/<?= $s['foto'] ?>" class="product-img">
+                    <h5><?= $s['nama_produk'] ?></h5>
+                    <p>Rp <?= number_format($s['harga'], 0, ',', '.') ?></p>
+                    <button class="btn-action" style="position:absolute; bottom:12px; right:12px;">+</button>
+                </div>
+            <?php endwhile; ?>
         </div>
-    <?php endwhile; ?>
-</div>
 
         <div class="category-title">Kapster</div>
-        <div class="staff-card">
-            <div style="display:flex; align-items:center;">
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100" class="staff-img">
-                <div style="margin-left:15px;">
-                    <h4 style="margin:0; font-size:14px;">Aldo Febyansyan</h4>
-                    <p style="margin:0; font-size:11px; color:var(--text-gray);">id. #14</p>
+        <?php
+        $kapster = mysqli_query($conn, "SELECT * FROM kapster");
+        while($k = mysqli_fetch_array($kapster)) : ?>
+            <div class="staff-card">
+                <div style="display:flex; align-items:center;">
+                    <img src="img/<?= $k['foto'] ?>" class="staff-img">
+                    <div style="margin-left:15px;">
+                        <h4 style="margin:0; font-size:14px;"><?= $k['nama_kapster'] ?></h4>
+                        <p style="margin:0; font-size:11px; color:var(--text-gray);">id. <?= $k['id_display'] ?></p>
+                    </div>
                 </div>
+                <button class="btn-action" style="width:35px; height:35px;">+</button>
             </div>
-            <button class="btn-action" style="width:35px; height:35px;">+</button>
-        </div>
+        <?php endwhile; ?>
+
     <?php endif; ?>
 
 </div>
